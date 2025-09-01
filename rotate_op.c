@@ -6,7 +6,7 @@
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 21:55:49 by pprejith          #+#    #+#             */
-/*   Updated: 2025/09/02 00:10:46 by pprejith         ###   ########.fr       */
+/*   Updated: 2025/09/02 00:14:18 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	rb(t_stack **b, int n)
 		write(1, "rb\n", 3);
 }
 
-void rr(t_stack **a, t_stack **b, int n)
+void	rr(t_stack **a, t_stack **b, int n)
 {
 	if ((!*a || !(*a)->next) && (!*b || !(*b)->next))
 		return ;
