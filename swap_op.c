@@ -6,7 +6,7 @@
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 20:18:07 by pprejith          #+#    #+#             */
-/*   Updated: 2025/09/01 21:57:00 by pprejith         ###   ########.fr       */
+/*   Updated: 2025/09/02 00:15:37 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,14 @@ t_stack	*pop(t_stack **stack)
 	*stack = (*stack)->next;
 	top->next = NULL;
 	return (top);
+}
+
+void	push(t_stack **stack, t_stack *node)
+{
+	if (!node)
+		return ;
+	node->next = *stack;
+	*stack = node;
 }
 
 void	swap_elements(t_stack **stack)
