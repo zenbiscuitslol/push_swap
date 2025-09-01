@@ -1,37 +1,46 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push.c                                             :+:      :+:    :+:   */
+/*   rotate_op.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 21:23:54 by pprejith          #+#    #+#             */
-/*   Updated: 2025/09/01 21:47:13 by pprejith         ###   ########.fr       */
+/*   Created: 2025/09/01 21:55:49 by pprejith          #+#    #+#             */
+/*   Updated: 2025/09/02 00:09:42 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	pa(t_stack **a, t_stack **b, int n)
+void	rotate(t_stack **stack)
 {
-	t_stack	*b_element;
+	t_stack	*first;
+	t_stack	*last;
 
-	if (!*b)
+	if (!*stack || !(*stack)->next)
 		return ;
-	b_element = pop(b);
-	push(a, b_element);
-	if (n)
-		write(1, "pa\n", 3);
+	first = pop(stack);
+	first->next = NULL;
+	last = *stack;
+	while (last->next)
+		last = last->next;
+	last->next = first;
 }
 
-void	pb(t_stack **a, t_stack **b, int n)
+void	ra(t_stack **a, int n)
 {
-	t_stack	*a_element;
-
-	if (!*a)
+	if (!*a || !(*a)->next || !*a)
 		return ;
-	a_element = pop(a);
-	push(b, a_element);
+	rotate(a);
 	if (n)
-		write(1, "pb\n", 3);
+		write(1, "ra\n", 3);
+}
+
+void	rb(t_stack **b, int n)
+{
+	if (!*b || !(*b)->next || !*b)
+		return ;
+	rotate(b);
+	if (n)
+		write(1, "rb\n", 3);
 }

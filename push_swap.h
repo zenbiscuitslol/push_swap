@@ -6,7 +6,7 @@
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 20:19:25 by pprejith          #+#    #+#             */
-/*   Updated: 2025/09/01 20:23:43 by pprejith         ###   ########.fr       */
+/*   Updated: 2025/09/01 22:01:27 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,7 @@ typedef struct s_stack
 	int				index;
 	struct s_stack	*next;
 }					t_stack;
+
+t_stack	*pop(t_stack **stack);
 
 #endif
