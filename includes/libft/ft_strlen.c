@@ -1,37 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_op.c                                          :+:      :+:    :+:   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 21:23:54 by pprejith          #+#    #+#             */
-/*   Updated: 2025/09/01 21:56:25 by pprejith         ###   ########.fr       */
+/*   Created: 2025/03/10 14:35:04 by pprejith          #+#    #+#             */
+/*   Updated: 2025/03/10 17:14:19 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "libft.h"
 
-void	pa(t_stack **a, t_stack **b, int n)
+size_t	ft_strlen(const char *string)
 {
-	t_stack	*b_element;
+	unsigned int	count;
 
-	if (!*b)
-		return ;
-	b_element = pop(b);
-	push(a, b_element);
-	if (n)
-		write(1, "pa\n", 3);
+	count = 0;
+	while (string[count] != 0)
+	{
+		count++;
+	}
+	return (count);
 }
 
-void	pb(t_stack **a, t_stack **b, int n)
-{
-	t_stack	*a_element;
-
-	if (!*a)
-		return ;
-	a_element = pop(a);
-	push(b, a_element);
-	if (n)
-		write(1, "pb\n", 3);
-}
+// int	main(void)
+// {
+// 	printf("%zu", ft_strlen("hello"));
+// }

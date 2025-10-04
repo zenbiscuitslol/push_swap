@@ -1,27 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
+/*   ft_memchr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: pprejith <pprejith@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 20:19:25 by pprejith          #+#    #+#             */
-/*   Updated: 2025/09/01 22:01:27 by pprejith         ###   ########.fr       */
+/*   Created: 2025/03/12 19:05:13 by pprejith          #+#    #+#             */
+/*   Updated: 2025/03/17 19:31:46 by pprejith         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PUSH_SWAP_H
-# define PUSH_SWAP_H
+#include "libft.h"
 
-# include <unistd.h>
-
-typedef struct s_stack
+void	*ft_memchr(const void *s, int c, size_t n)
 {
-	int				value;
-	int				index;
-	struct s_stack	*next;
-}					t_stack;
+	size_t			i;
+	unsigned char	*str;
+	unsigned char	chr;
 
-t_stack	*pop(t_stack **stack);
+	i = 0;
+	str = (unsigned char *)s;
+	chr = (unsigned char)c;
+	while (i < n)
+	{
+		if (str[i] == chr)
+			return (&str[i]);
+		i++;
+	}
+	return (NULL);
+}
 
-#endif
+// int	main(void)
+// {
+// 	char *str = "42 is cool";
+// 	char *out = ft_memchr(str, 'i', 10);
+// 	printf("%s", out);
+// }
